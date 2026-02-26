@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LalaBauEEK</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let time = 0;
+
+        function draw() {
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(-0.3);
+
+            ctx.fillStyle = "#ff9acb";
+            ctx.font = "15px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.shadowColor = "#ff69b4";
+            ctx.shadowBlur = 12;
+
+            for (let t = 0; t < Math.PI * 1.99; t += 0.06) {
+
+                let tt = t + time;
+
+                let x = 14 * Math.pow(Math.sin(tt), 3);
+                let y =
+                    13 * Math.cos(tt)
+                    - 7 * Math.cos(2 * tt)
+                    - 2 * Math.cos(3 * tt)
+                    - Math.cos(5 * tt);
+
+                x *= 25;
+                y *= -20;
+
+                ctx.fillText("Lala Jelek", x, y);
+            }
+
+            ctx.restore();
+
+            time += 0.005;
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+
+</html>
